@@ -14,42 +14,53 @@ if (formulario) {
         const motivo = document.getElementById("motivo").value.trim();
         const mensaje = document.getElementById("mensaje");
 
+        mensaje.textContent = "";
+        mensaje.style.color = "";
+
         if (nombre === "") {
-            mensaje.textContent = "Debe ingresar el nombre del dueño.";
+            mensaje.textContent = "Error: debe ingresar el nombre del dueño.";
+            mensaje.style.color = "red";
             return;
         }
 
         if (mascota === "") {
-            mensaje.textContent = "Debe ingresar el nombre de la mascota.";
+            mensaje.textContent = "Error: debe ingresar el nombre de la mascota.";
+            mensaje.style.color = "red";
             return;
         }
 
         if (email === "") {
-            mensaje.textContent = "Debe ingresar un correo electrónico.";
+            mensaje.textContent = "Error: debe ingresar un correo electrónico.";
+            mensaje.style.color = "red";
             return;
         }
 
-        if (!email.includes("@")) {
-            mensaje.textContent = "Ingrese un correo electrónico válido.";
+        if (!email.includes("@") || !email.includes(".")) {
+            mensaje.textContent = "Error: ingrese un correo electrónico válido, por ejemplo nombre@correo.cl.";
+            mensaje.style.color = "red";
             return;
         }
 
         if (fecha === "") {
-            mensaje.textContent = "Debe seleccionar una fecha.";
+            mensaje.textContent = "Error: debe seleccionar una fecha para la cita.";
+            mensaje.style.color = "red";
             return;
         }
 
         if (servicio === "") {
-            mensaje.textContent = "Debe seleccionar un servicio.";
+            mensaje.textContent = "Error: debe seleccionar uno de los servicios disponibles.";
+            mensaje.style.color = "red";
             return;
         }
 
         if (motivo === "") {
-            mensaje.textContent = "Debe ingresar el motivo de la consulta.";
+            mensaje.textContent = "Error: debe ingresar el motivo de la consulta.";
+            mensaje.style.color = "red";
             return;
         }
 
         mensaje.textContent = "Solicitud de cita enviada correctamente.";
+        mensaje.style.color = "green";
 
         formulario.reset();
 
