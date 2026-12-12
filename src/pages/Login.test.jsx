@@ -8,6 +8,7 @@ import {
 } from "../utilidades-test.jsx";
 import Login from "./Login.jsx";
 
+// [PRUEBAS - LOGIN] Revisa validaciones visibles y la llamada al backend
 describe("Login", function () {
   let vista;
 
@@ -15,22 +16,33 @@ describe("Login", function () {
     await vista.desmontar();
   });
 
-  it("muestra un mensaje si los campos están vacíos", async function () {
+  it("muestra el error de cada campo vacío y no llama al backend", async function () {
+    spyOn(window, "fetch");
     vista = await montar(<Login onLogin={function () {}} />);
 
     await hacerClick(buscarBoton(vista.contenedor, "Ingresar"));
 
-    expect(vista.contenedor.textContent).toContain("Completa todos los campos");
+    expect(vista.contenedor.textContent).toContain("El correo es obligatorio.");
+    expect(vista.contenedor.textContent).toContain("La contraseña es obligatorio.");
+    expect(window.fetch).not.toHaveBeenCalled();
   });
 
-  it("llama al backend (fetch simulado) y entrega los datos del usuario", async function () {
-    const datos = { token: "abc", nombre: "Ana", email: "ana@vet.cl", rol: "CLIENTE" };
+  it("rechaza un correo de dominio no permitido mientras se escribe", async function () {
+    vista = await montar(<Login onLogin={function () {}} />);
+
+    await escribir(vista.contenedor.querySelector("#email"), "ana@hotmail.com");
+
+    expect(vista.contenedor.textContent).toContain("Solo se permiten correos");
+  });
+
+  it("llama al backend con datos válidos y entrega los datos del usuario", async function () {
+    const datos = { token: "abc", nombre: "Ana", email: "ana@gmail.com", rol: "CLIENTE" };
     spyOn(window, "fetch").and.returnValue(respuestaFalsa(datos));
     const onLogin = jasmine.createSpy("onLogin");
 
     vista = await montar(<Login onLogin={onLogin} />);
 
-    await escribir(vista.contenedor.querySelector("#email"), "ana@vet.cl");
+    await escribir(vista.contenedor.querySelector("#email"), "ana@gmail.com");
     await escribir(vista.contenedor.querySelector("#password"), "123456");
     await hacerClick(buscarBoton(vista.contenedor, "Ingresar"));
     await esperar();

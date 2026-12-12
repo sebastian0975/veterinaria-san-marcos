@@ -1,30 +1,48 @@
+// [PÁGINA - ingreso] Formulario para iniciar sesión.
+// Las validaciones se hacen en el navegador (en tiempo real) y el backend vuelve a revisar.
+// Para crear cuenta, el enlace lleva a la página de registro (#registro).
 import { useState } from "react";
-import { login, registrar } from "../services/api";
+import CampoFormulario from "../components/CampoFormulario";
+import { login } from "../services/api";
+import { requerido, rangoLargo, correoPermitido, validarFormulario } from "../utils/validaciones";
+
+// [VALIDAR - esquema] Reglas de cada campo para iniciar sesión
+const esquemaLogin = {
+  email: [correoPermitido()],
+  password: [requerido("La contraseña"), rangoLargo(4, 10, "La contraseña")],
+};
 
 function Login({ onLogin }) {
-  const [modoRegistro, setModoRegistro] = useState(false);
-  const [nombre, setNombre] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [valores, setValores] = useState({ email: "", password: "" });
+  const [tocados, setTocados] = useState({});
   const [mensaje, setMensaje] = useState("");
 
+  // [VALIDAR - tiempo real] Los errores se calculan en cada cambio
+  const errores = validarFormulario(valores, esquemaLogin);
+
+  function errorDe(campo) {
+    return tocados[campo] ? errores[campo] : "";
+  }
+
+  // [ACTUALIZAR - campo] Guarda lo que escribe el usuario
+  function cambiar(evento) {
+    const { name, value } = evento.target;
+    setValores({ ...valores, [name]: value });
+    setTocados({ ...tocados, [name]: true });
+  }
+
+  // [SESIÓN - iniciar] Envía el formulario. Si hay errores, no llama al backend.
   async function enviar(evento) {
     evento.preventDefault();
+    setMensaje("");
+    setTocados({ email: true, password: true });
 
-    if (!email.trim() || !password.trim() || (modoRegistro && !nombre.trim())) {
-      setMensaje("Completa todos los campos.");
-      return;
-    }
-
-    if (modoRegistro && password.length < 6) {
-      setMensaje("La contraseña debe tener al menos 6 caracteres.");
+    if (Object.keys(errores).length > 0) {
       return;
     }
 
     try {
-      const datos = modoRegistro
-        ? await registrar(nombre.trim(), email.trim(), password)
-        : await login(email.trim(), password);
+      const datos = await login(valores.email.trim(), valores.password);
       onLogin(datos);
     } catch (error) {
       setMensaje(error.message);
@@ -34,60 +52,24 @@ function Login({ onLogin }) {
   return (
     <div className="row justify-content-center">
       <div className="col-12 col-md-6 col-lg-4">
-        <h2 className="mb-3">{modoRegistro ? "Crear cuenta" : "Iniciar sesión"}</h2>
+        <h2 className="mb-3">Iniciar sesión</h2>
 
         <form onSubmit={enviar} noValidate>
-          {modoRegistro && (
-            <div className="mb-3">
-              <label htmlFor="nombre" className="form-label">Nombre</label>
-              <input
-                id="nombre"
-                className="form-control"
-                value={nombre}
-                onChange={(e) => setNombre(e.target.value)}
-              />
-            </div>
-          )}
+          <CampoFormulario id="email" ayuda="Solo @duoc.cl, @profesor.duoc.cl o @gmail.com" etiqueta="Correo" name="email" type="email"
+            autoComplete="email" value={valores.email} onChange={cambiar} error={errorDe("email")} />
 
-          <div className="mb-3">
-            <label htmlFor="email" className="form-label">Correo</label>
-            <input
-              id="email"
-              type="email"
-              className="form-control"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </div>
-
-          <div className="mb-3">
-            <label htmlFor="password" className="form-label">Contraseña</label>
-            <input
-              id="password"
-              type="password"
-              className="form-control"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
+          <CampoFormulario id="password" etiqueta="Contraseña (entre 4 y 10 caracteres)" name="password"
+            type="password" autoComplete="current-password" value={valores.password}
+            onChange={cambiar} error={errorDe("password")} />
 
           {mensaje && <div className="alert alert-danger">{mensaje}</div>}
 
-          <button type="submit" className="btn btn-success w-100">
-            {modoRegistro ? "Registrarme" : "Ingresar"}
-          </button>
+          <button type="submit" className="btn btn-success w-100">Ingresar</button>
         </form>
 
-        <button
-          type="button"
-          className="btn btn-link mt-2"
-          onClick={() => {
-            setModoRegistro(!modoRegistro);
-            setMensaje("");
-          }}
-        >
-          {modoRegistro ? "Ya tengo cuenta" : "Crear una cuenta"}
-        </button>
+        <p className="mt-3 text-center">
+          ¿No tienes cuenta? <a href="#registro">Crear una cuenta</a>
+        </p>
       </div>
     </div>
   );

@@ -1,4 +1,8 @@
+// [PÁGINA - productos] Administración de productos.
+// Administrador: crea, edita, elimina y ve el detalle.
+// Vendedor: solo ve la lista y el detalle.
 import { useState, useEffect } from "react";
+import CampoFormulario from "../components/CampoFormulario";
 import {
   getProductos,
   getProducto,
@@ -6,19 +10,44 @@ import {
   actualizarProducto,
   eliminarProducto,
 } from "../services/api";
+import {
+  requerido,
+  maximo,
+  numeroNoNegativo,
+  enteroNoNegativo,
+  validarFormulario,
+} from "../utils/validaciones";
 
-const formularioVacio = { nombre: "", descripcion: "", precio: "", stock: "" };
+// [VALIDAR - esquema] Reglas de cada campo del producto
+const esquemaProducto = {
+  nombre: [requerido("El nombre"), maximo(100, "El nombre")],
+  descripcion: [maximo(500, "La descripción")],
+  precio: [requerido("El precio"), numeroNoNegativo("El precio")],
+  stock: [requerido("El stock"), enteroNoNegativo("El stock")],
+  imagen: [],
+};
+
+const formularioVacio = { nombre: "", descripcion: "", precio: "", stock: "", imagen: "" };
 
 function Productos({ usuario }) {
   const [productos, setProductos] = useState([]);
   const [seleccionado, setSeleccionado] = useState(null);
-  const [formulario, setFormulario] = useState(formularioVacio);
+  const [valores, setValores] = useState(formularioVacio);
+  const [tocados, setTocados] = useState({});
   const [editandoId, setEditandoId] = useState(null);
   const [mensaje, setMensaje] = useState("");
 
-  // Solo el administrador puede crear, editar y eliminar
+  // [ROL] Solo el administrador ve los formularios y botones de cambio
   const esAdmin = usuario && usuario.rol === "ADMIN";
 
+  // [VALIDAR - tiempo real] Errores calculados en cada cambio
+  const errores = validarFormulario(valores, esquemaProducto);
+
+  function errorDe(campo) {
+    return tocados[campo] ? errores[campo] : "";
+  }
+
+  // [LEER - lista] Carga todos los productos
   function cargarProductos() {
     getProductos()
       .then(setProductos)
@@ -29,10 +58,14 @@ function Productos({ usuario }) {
     cargarProductos();
   }, []);
 
+  // [ACTUALIZAR - campo] Guarda lo que escribe el usuario
   function cambiarCampo(evento) {
-    setFormulario({ ...formulario, [evento.target.name]: evento.target.value });
+    const { name, value } = evento.target;
+    setValores({ ...valores, [name]: value });
+    setTocados({ ...tocados, [name]: true });
   }
 
+  // [LEER - uno] Muestra el detalle de un producto
   async function verDetalle(id) {
     try {
       setSeleccionado(await getProducto(id));
@@ -41,19 +74,27 @@ function Productos({ usuario }) {
     }
   }
 
+  // [CREAR / ACTUALIZAR] Guarda el formulario: crea si no hay producto en edición, actualiza si lo hay
   async function guardar(evento) {
     evento.preventDefault();
+    setMensaje("");
 
-    if (!formulario.nombre.trim() || formulario.precio === "" || formulario.stock === "") {
-      setMensaje("Completa nombre, precio y stock.");
+    const todos = {};
+    Object.keys(esquemaProducto).forEach(function (campo) {
+      todos[campo] = true;
+    });
+    setTocados(todos);
+
+    if (Object.keys(errores).length > 0) {
       return;
     }
 
     const datos = {
-      nombre: formulario.nombre.trim(),
-      descripcion: formulario.descripcion.trim(),
-      precio: Number(formulario.precio),
-      stock: Number(formulario.stock),
+      nombre: valores.nombre.trim(),
+      descripcion: valores.descripcion.trim(),
+      precio: Number(valores.precio),
+      stock: Number(valores.stock),
+      imagen: valores.imagen.trim() || null,
     };
 
     try {
@@ -64,24 +105,34 @@ function Productos({ usuario }) {
         await crearProducto(datos);
         setMensaje("Producto creado.");
       }
-      setFormulario(formularioVacio);
-      setEditandoId(null);
+      limpiarFormulario();
       cargarProductos();
     } catch (error) {
       setMensaje(error.message);
     }
   }
 
+  // [ACTUALIZAR - preparar] Copia los datos del producto al formulario para editarlo
   function editar(producto) {
     setEditandoId(producto.id);
-    setFormulario({
+    setValores({
       nombre: producto.nombre,
-      descripcion: producto.descripcion,
-      precio: producto.precio,
-      stock: producto.stock,
+      descripcion: producto.descripcion || "",
+      precio: String(producto.precio),
+      stock: String(producto.stock),
+      imagen: producto.imagen || "",
     });
+    setTocados({});
   }
 
+  // Deja el formulario vacío y sale del modo edición
+  function limpiarFormulario() {
+    setValores(formularioVacio);
+    setTocados({});
+    setEditandoId(null);
+  }
+
+  // [ELIMINAR] Pide confirmación y borra el producto
   async function borrar(id) {
     if (!window.confirm("¿Seguro que quieres eliminar este producto?")) {
       return;
@@ -103,51 +154,45 @@ function Productos({ usuario }) {
       {mensaje && <div className="alert alert-info">{mensaje}</div>}
 
       {esAdmin && (
-        <form className="row g-2 mb-4" onSubmit={guardar} noValidate>
-          <div className="col-12 col-md-3">
-            <input
-              name="nombre"
-              className="form-control"
-              placeholder="Nombre"
-              value={formulario.nombre}
-              onChange={cambiarCampo}
-            />
-          </div>
-          <div className="col-12 col-md-3">
-            <input
-              name="descripcion"
-              className="form-control"
-              placeholder="Descripción"
-              value={formulario.descripcion}
-              onChange={cambiarCampo}
-            />
-          </div>
-          <div className="col-6 col-md-2">
-            <input
-              name="precio"
-              type="number"
-              className="form-control"
-              placeholder="Precio"
-              value={formulario.precio}
-              onChange={cambiarCampo}
-            />
-          </div>
-          <div className="col-6 col-md-2">
-            <input
-              name="stock"
-              type="number"
-              className="form-control"
-              placeholder="Stock"
-              value={formulario.stock}
-              onChange={cambiarCampo}
-            />
-          </div>
-          <div className="col-12 col-md-2">
-            <button type="submit" className="btn btn-success w-100">
+        <section aria-labelledby="titulo-formulario" className="card card-body mb-4">
+          <h3 id="titulo-formulario" className="h5">
+            {editandoId ? "Editar producto" : "Crear producto"}
+          </h3>
+
+          <form onSubmit={guardar} noValidate>
+            <div className="row">
+              <div className="col-12 col-md-6">
+                <CampoFormulario id="nombre" etiqueta="Nombre" name="nombre"
+                  value={valores.nombre} onChange={cambiarCampo} error={errorDe("nombre")} />
+              </div>
+              <div className="col-12 col-md-6">
+                <CampoFormulario id="descripcion" etiqueta="Descripción" name="descripcion"
+                  value={valores.descripcion} onChange={cambiarCampo} error={errorDe("descripcion")} />
+              </div>
+              <div className="col-6 col-md-3">
+                <CampoFormulario id="precio" ayuda="Número sin puntos, por ejemplo 5990" etiqueta="Precio" name="precio" type="number"
+                  value={valores.precio} onChange={cambiarCampo} error={errorDe("precio")} />
+              </div>
+              <div className="col-6 col-md-3">
+                <CampoFormulario id="stock" ayuda="Cantidad entera, por ejemplo 10" etiqueta="Stock" name="stock" type="number"
+                  value={valores.stock} onChange={cambiarCampo} error={errorDe("stock")} />
+              </div>
+              <div className="col-12 col-md-6">
+                <CampoFormulario id="imagen" ayuda="Ejemplo: https://sitio.cl/foto.jpg" etiqueta="Imagen (dirección web, opcional)" name="imagen"
+                  value={valores.imagen} onChange={cambiarCampo} error={errorDe("imagen")} />
+              </div>
+            </div>
+
+            <button type="submit" className="btn btn-success">
               {editandoId ? "Guardar cambios" : "Crear producto"}
             </button>
-          </div>
-        </form>
+            {editandoId && (
+              <button type="button" className="btn btn-secondary ms-2" onClick={limpiarFormulario}>
+                Cancelar
+              </button>
+            )}
+          </form>
+        </section>
       )}
 
       <div className="table-responsive">
@@ -167,27 +212,18 @@ function Productos({ usuario }) {
                 <td>${producto.precio.toLocaleString("es-CL")}</td>
                 <td>{producto.stock}</td>
                 <td className="d-flex flex-wrap gap-1">
-                  <button
-                    type="button"
-                    className="btn btn-primary btn-sm"
-                    onClick={() => verDetalle(producto.id)}
-                  >
+                  <button type="button" className="btn btn-primary btn-sm"
+                    onClick={() => verDetalle(producto.id)}>
                     Detalle
                   </button>
                   {esAdmin && (
                     <>
-                      <button
-                        type="button"
-                        className="btn btn-warning btn-sm"
-                        onClick={() => editar(producto)}
-                      >
+                      <button type="button" className="btn btn-warning btn-sm"
+                        onClick={() => editar(producto)}>
                         Editar
                       </button>
-                      <button
-                        type="button"
-                        className="btn btn-danger btn-sm"
-                        onClick={() => borrar(producto.id)}
-                      >
+                      <button type="button" className="btn btn-danger btn-sm"
+                        onClick={() => borrar(producto.id)}>
                         Eliminar
                       </button>
                     </>
