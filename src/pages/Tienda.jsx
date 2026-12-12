@@ -1,52 +1,54 @@
+// [PÁGINA - tienda] Muestra los productos y el carrito de compras.
+// La lógica del carrito está en services/carrito.js; aquí solo se dibuja y se llama a esas funciones.
 import { useState, useEffect } from "react";
 import ProductoCard from "../components/ProductoCard";
 import { getProductos, crearOrden } from "../services/api";
+import {
+  leerCarrito,
+  guardarCarrito,
+  agregarProducto,
+  quitarProducto,
+  calcularTotal,
+} from "../services/carrito";
 
 function Tienda({ usuario, cambiarPagina }) {
   const [productos, setProductos] = useState([]);
-  const [carrito, setCarrito] = useState([]);
+  const [carrito, setCarrito] = useState(leerCarrito);
   const [mensaje, setMensaje] = useState("");
 
+  // [LEER - lista] Al abrir la tienda se cargan los productos desde el backend
   useEffect(() => {
     getProductos()
       .then(setProductos)
       .catch((error) => setMensaje(error.message));
   }, []);
 
-  function agregarAlCarrito(producto) {
-    const existente = carrito.find((item) => item.producto.id === producto.id);
+  // [CARRITO - cambiar] Guarda el carrito nuevo en localStorage y lo muestra
+  function cambiarCarrito(nuevo) {
+    guardarCarrito(nuevo);
+    setCarrito(nuevo);
+  }
 
-    if (existente) {
-      if (existente.cantidad >= producto.stock) {
-        setMensaje("No hay más stock de " + producto.nombre);
-        return;
-      }
-      setCarrito(
-        carrito.map((item) =>
-          item.producto.id === producto.id
-            ? { ...item, cantidad: item.cantidad + 1 }
-            : item
-        )
-      );
-    } else {
-      setCarrito([...carrito, { producto: producto, cantidad: 1 }]);
+  // [CARRITO - agregar] Suma una unidad, respetando el stock
+  function agregar(producto) {
+    const resultado = agregarProducto(carrito, producto);
+    if (resultado.error) {
+      setMensaje(resultado.error);
+      return;
     }
+    cambiarCarrito(resultado.carrito);
     setMensaje("");
   }
 
-  function quitarDelCarrito(id) {
-    setCarrito(carrito.filter((item) => item.producto.id !== id));
+  // [CARRITO - quitar] Saca un producto del carrito
+  function quitar(id) {
+    cambiarCarrito(quitarProducto(carrito, id));
   }
 
-  const total = carrito.reduce(
-    (suma, item) => suma + item.producto.precio * item.cantidad,
-    0
-  );
-
+  // [CREAR - compra] Envía el carrito al backend. El backend calcula el total y descuenta el stock.
   async function comprar() {
-    // Para comprar hay que haber iniciado sesión
     if (!usuario) {
-      cambiarPagina("login");
+      cambiarPagina("login"); // para comprar hay que iniciar sesión
       return;
     }
 
@@ -57,9 +59,9 @@ function Tienda({ usuario, cambiarPagina }) {
 
     try {
       await crearOrden(items);
-      setCarrito([]);
+      cambiarCarrito([]);
       setMensaje("Compra realizada con éxito.");
-      setProductos(await getProductos());
+      setProductos(await getProductos()); // refresca el stock
     } catch (error) {
       setMensaje(error.message);
     }
@@ -71,55 +73,55 @@ function Tienda({ usuario, cambiarPagina }) {
 
       {mensaje && <div className="alert alert-info">{mensaje}</div>}
 
-      <div className="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
-        {productos.map((producto) => (
-          <div className="col" key={producto.id}>
-            <ProductoCard producto={producto} onAgregar={agregarAlCarrito} />
-          </div>
-        ))}
-      </div>
-
-      <h3 className="mt-4">Carrito</h3>
-      {carrito.length === 0 ? (
-        <p>El carrito está vacío.</p>
-      ) : (
-        <div className="table-responsive">
-          <table className="table">
-            <thead>
-              <tr>
-                <th>Producto</th>
-                <th>Cantidad</th>
-                <th>Subtotal</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              {carrito.map((item) => (
-                <tr key={item.producto.id}>
-                  <td>{item.producto.nombre}</td>
-                  <td>{item.cantidad}</td>
-                  <td>
-                    ${(item.producto.precio * item.cantidad).toLocaleString("es-CL")}
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      className="btn btn-danger btn-sm"
-                      onClick={() => quitarDelCarrito(item.producto.id)}
-                    >
-                      Quitar
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="fw-bold">Total: ${total.toLocaleString("es-CL")}</p>
-          <button type="button" className="btn btn-success" onClick={comprar}>
-            Comprar
-          </button>
+      <section aria-labelledby="titulo-productos">
+        <h3 id="titulo-productos" className="h4 mb-3">Productos</h3>
+        <div className="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+          {productos.map((producto) => (
+            <div className="col" key={producto.id}>
+              <ProductoCard producto={producto} onAgregar={agregar} />
+            </div>
+          ))}
         </div>
-      )}
+      </section>
+
+      <section aria-labelledby="titulo-carrito" className="mt-4">
+        <h3 id="titulo-carrito" className="h4">Carrito</h3>
+        {carrito.length === 0 ? (
+          <p>El carrito está vacío.</p>
+        ) : (
+          <div className="table-responsive">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Cantidad</th>
+                  <th>Subtotal</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {carrito.map((item) => (
+                  <tr key={item.producto.id}>
+                    <td>{item.producto.nombre}</td>
+                    <td>{item.cantidad}</td>
+                    <td>${(item.producto.precio * item.cantidad).toLocaleString("es-CL")}</td>
+                    <td>
+                      <button type="button" className="btn btn-danger btn-sm"
+                        onClick={() => quitar(item.producto.id)}>
+                        Quitar
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="fw-bold">Total: ${calcularTotal(carrito).toLocaleString("es-CL")}</p>
+            <button type="button" className="btn btn-success" onClick={comprar}>
+              Comprar
+            </button>
+          </div>
+        )}
+      </section>
     </div>
   );
 }

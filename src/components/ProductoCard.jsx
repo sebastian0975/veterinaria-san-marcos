@@ -1,10 +1,22 @@
+// [VISTA - tarjeta de producto] Muestra UN producto dentro de la tienda.
+// Props:
+//   producto   -> objeto con id, nombre, descripcion, precio, stock e imagen
+//   onAgregar  -> función que se llama al presionar "Agregar al carrito"
 function ProductoCard({ producto, onAgregar }) {
   const sinStock = producto.stock === 0;
 
   return (
-    <div className="card h-100">
+    <article className="card h-100 tarjeta-producto">
+      <img
+        src={producto.imagen || "/producto-sin-imagen.svg"}
+        alt={"Imagen de " + producto.nombre}
+        className="card-img-top producto-imagen"
+      />
       <div className="card-body d-flex flex-column">
-        <h5 className="card-title">{producto.nombre}</h5>
+        <h3 className="h5 card-title">
+          {/* Enlace a la página de detalle del producto */}
+          <a href={"#producto/" + producto.id}>{producto.nombre}</a>
+        </h3>
         <p className="card-text">{producto.descripcion}</p>
         <p className="fw-bold">${producto.precio.toLocaleString("es-CL")}</p>
         <p className="text-muted">Stock: {producto.stock}</p>
@@ -18,7 +30,7 @@ function ProductoCard({ producto, onAgregar }) {
           {sinStock ? "Sin stock" : "Agregar al carrito"}
         </button>
       </div>
-    </div>
+    </article>
   );
 }
 

@@ -1,5 +1,13 @@
-import { montar, buscarBoton, hacerClick } from "../utilidades-test.jsx";
+import { montar } from "../utilidades-test.jsx";
 import Navbar from "./Navbar.jsx";
+
+// [PRUEBAS - MENÚ] Revisa qué enlaces ve cada tipo de usuario
+// Busca un enlace (a) por su texto visible
+function buscarEnlace(contenedor, texto) {
+  return Array.from(contenedor.querySelectorAll("a")).find(function (enlace) {
+    return enlace.textContent.trim() === texto;
+  });
+}
 
 describe("Navbar", function () {
   let vista;
@@ -8,54 +16,43 @@ describe("Navbar", function () {
     await vista.desmontar();
   });
 
-  it("el visitante ve Tienda e Ingresar, pero no Productos", async function () {
+  it("el visitante ve Tienda, Nosotros, Blog, Contacto e Ingresar, pero no Productos", async function () {
     vista = await montar(
-      <Navbar
-        usuario={null}
-        paginaActual="tienda"
-        cambiarPagina={function () {}}
-        cerrarSesion={function () {}}
-      />
+      <Navbar usuario={null} paginaActual="tienda" cerrarSesion={function () {}} />
     );
 
-    expect(buscarBoton(vista.contenedor, "Tienda")).toBeDefined();
-    expect(buscarBoton(vista.contenedor, "Ingresar")).toBeDefined();
-    expect(buscarBoton(vista.contenedor, "Productos")).toBeUndefined();
+    expect(buscarEnlace(vista.contenedor, "Tienda").getAttribute("href")).toBe("#tienda");
+    expect(buscarEnlace(vista.contenedor, "Nosotros")).toBeDefined();
+    expect(buscarEnlace(vista.contenedor, "Blog")).toBeDefined();
+    expect(buscarEnlace(vista.contenedor, "Contacto")).toBeDefined();
+    expect(buscarEnlace(vista.contenedor, "Ingresar").getAttribute("href")).toBe("#login");
+    expect(buscarEnlace(vista.contenedor, "Productos")).toBeUndefined();
   });
 
-  it("el vendedor solo ve Productos y Órdenes", async function () {
-    const vendedor = { nombre: "Vero", rol: "VENDEDOR" };
-
+  it("el vendedor ve Productos y Órdenes, pero no Usuarios", async function () {
     vista = await montar(
       <Navbar
-        usuario={vendedor}
+        usuario={{ nombre: "Vero", rol: "VENDEDOR" }}
         paginaActual="productos"
-        cambiarPagina={function () {}}
         cerrarSesion={function () {}}
       />
     );
 
-    expect(buscarBoton(vista.contenedor, "Productos")).toBeDefined();
-    expect(buscarBoton(vista.contenedor, "Órdenes")).toBeDefined();
-    expect(buscarBoton(vista.contenedor, "Usuarios")).toBeUndefined();
-    expect(buscarBoton(vista.contenedor, "Tienda")).toBeUndefined();
+    expect(buscarEnlace(vista.contenedor, "Productos")).toBeDefined();
+    expect(buscarEnlace(vista.contenedor, "Órdenes")).toBeDefined();
+    expect(buscarEnlace(vista.contenedor, "Usuarios")).toBeUndefined();
   });
 
-  it("al hacer click en un botón llama a cambiarPagina", async function () {
-    const admin = { nombre: "Admin", rol: "ADMIN" };
-    const cambiarPagina = jasmine.createSpy("cambiarPagina");
-
+  it("el administrador ve Usuarios y la página activa queda marcada", async function () {
     vista = await montar(
       <Navbar
-        usuario={admin}
-        paginaActual="tienda"
-        cambiarPagina={cambiarPagina}
+        usuario={{ nombre: "Admin", rol: "ADMIN" }}
+        paginaActual="usuarios"
         cerrarSesion={function () {}}
       />
     );
 
-    await hacerClick(buscarBoton(vista.contenedor, "Productos"));
-
-    expect(cambiarPagina).toHaveBeenCalledWith("productos");
+    expect(buscarEnlace(vista.contenedor, "Usuarios")).toBeDefined();
+    expect(buscarEnlace(vista.contenedor, "Usuarios").getAttribute("aria-current")).toBe("page");
   });
 });

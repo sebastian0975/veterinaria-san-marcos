@@ -1,15 +1,27 @@
+// [VISTA - menú] Barra de navegación. Cada opción es un enlace (#pagina).
+// Las opciones que se ven dependen de si hay sesión y del rol del usuario.
 import { paginasPermitidas } from "../services/permisos";
 
-const nombresPaginas = {
+// Nombre visible de cada página
+const nombres = {
   tienda: "Tienda",
+  nosotros: "Nosotros",
+  blog: "Blog",
+  contacto: "Contacto",
   productos: "Productos",
   ordenes: "Órdenes",
   usuarios: "Usuarios",
 };
 
-function Navbar({ usuario, paginaActual, cambiarPagina, cerrarSesion }) {
+// [ROL] Páginas que ve cualquier visitante
+const paginasPublicas = ["tienda", "nosotros", "blog", "contacto"];
+
+function Navbar({ usuario, paginaActual, cerrarSesion }) {
   const rol = usuario ? usuario.rol : null;
-  const paginas = paginasPermitidas(rol);
+
+  // [ROL] Páginas privadas según el rol. "tienda" ya está en las públicas.
+  const paginasPrivadas = paginasPermitidas(rol).filter((pagina) => pagina !== "tienda");
+  const paginas = [...paginasPublicas, ...paginasPrivadas];
 
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-success">
@@ -21,6 +33,8 @@ function Navbar({ usuario, paginaActual, cambiarPagina, cerrarSesion }) {
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#menu"
+          aria-controls="menu"
+          aria-label="Abrir menú"
         >
           <span className="navbar-toggler-icon"></span>
         </button>
@@ -29,16 +43,13 @@ function Navbar({ usuario, paginaActual, cambiarPagina, cerrarSesion }) {
           <ul className="navbar-nav me-auto">
             {paginas.map((pagina) => (
               <li className="nav-item" key={pagina}>
-                <button
-                  type="button"
-                  className={
-                    "nav-link btn btn-link " +
-                    (paginaActual === pagina ? "active fw-bold" : "")
-                  }
-                  onClick={() => cambiarPagina(pagina)}
+                <a
+                  className={"nav-link" + (paginaActual === pagina ? " active fw-bold" : "")}
+                  href={"#" + pagina}
+                  aria-current={paginaActual === pagina ? "page" : undefined}
                 >
-                  {nombresPaginas[pagina]}
-                </button>
+                  {nombres[pagina]}
+                </a>
               </li>
             ))}
           </ul>
@@ -48,22 +59,14 @@ function Navbar({ usuario, paginaActual, cambiarPagina, cerrarSesion }) {
               <span>
                 {usuario.nombre} ({usuario.rol})
               </span>
-              <button
-                type="button"
-                className="btn btn-outline-light btn-sm"
-                onClick={cerrarSesion}
-              >
+              <button type="button" className="btn btn-outline-light btn-sm" onClick={cerrarSesion}>
                 Salir
               </button>
             </div>
           ) : (
-            <button
-              type="button"
-              className="btn btn-outline-light btn-sm"
-              onClick={() => cambiarPagina("login")}
-            >
+            <a className="btn btn-outline-light btn-sm" href="#login">
               Ingresar
-            </button>
+            </a>
           )}
         </div>
       </div>

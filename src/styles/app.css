@@ -1,0 +1,35 @@
+/* [ESTILOS PROPIOS] Hoja de estilo externa del proyecto.
+   Bootstrap da la base; aquí van los ajustes de Veterinaria San Marcos.
+   Los colores se guardan en variables para cambiarlos en un solo lugar. */
+
+:root {
+  --color-principal: #198754;
+  --color-fondo: #f5f7f5;
+  --color-texto: #212529;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* Tarjeta de producto: misma altura de imagen para todas */
+.producto-imagen {
+  height: 180px;
+  object-fit: cover;
+}
+
+.tarjeta-producto {
+  transition: transform 0.15s ease-in-out;
+}
+
+.tarjeta-producto:hover {
+  transform: translateY(-3px);
+}
+
+/* Pie de página */
+.app-footer {
+  background-color: var(--color-principal);
+  color: #ffffff;
+  margin-top: 3rem;
+}

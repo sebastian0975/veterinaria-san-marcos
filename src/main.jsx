@@ -1,5 +1,8 @@
+// [ARRANQUE] Punto de entrada de la aplicación React.
+// Carga Bootstrap (base de diseño), la hoja de estilos propia y monta la App en la página.
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
+import "./styles/app.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
