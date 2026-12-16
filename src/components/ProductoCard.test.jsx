@@ -1,3 +1,12 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (Jasmine + Karma) de components/ProductoCard.jsx.
+// ============ SE COMUNICA CON ============
+// Recibe de: Karma (se ejecuta con npm test)
+// Llama a:   utilidades-test.jsx, components/ProductoCard.jsx
+// ============ DÓNDE ESTÁ ============
+// it: muestra los datos del producto y llama a onAgregar al hacer click
+// it: deshabilita el botón cuando no hay stock
+
 import { montar, buscarBoton, hacerClick } from "../utilidades-test.jsx";
 import ProductoCard from "./ProductoCard.jsx";
 

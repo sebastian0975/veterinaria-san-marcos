@@ -1,3 +1,14 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (Jasmine + Karma) de components/Navbar.jsx.
+// ============ SE COMUNICA CON ============
+// Recibe de: Karma (se ejecuta con npm test)
+// Llama a:   utilidades-test.jsx, components/Navbar.jsx
+// ============ DÓNDE ESTÁ ============
+// it: el visitante ve Tienda, Nosotros, Blog, Contacto e Ingresar, pero no Productos
+// it: el vendedor ve Productos y Órdenes, pero no Usuarios
+// it: el administrador ve Usuarios y la página activa queda marcada
+// it: muestra la cantidad de productos del carrito
+
 import { montar } from "../utilidades-test.jsx";
 import Navbar from "./Navbar.jsx";
 
@@ -54,5 +65,13 @@ describe("Navbar", function () {
 
     expect(buscarEnlace(vista.contenedor, "Usuarios")).toBeDefined();
     expect(buscarEnlace(vista.contenedor, "Usuarios").getAttribute("aria-current")).toBe("page");
+  });
+
+  it("muestra la cantidad de productos del carrito", async function () {
+    vista = await montar(
+      <Navbar usuario={null} paginaActual="tienda" cerrarSesion={function () {}} cantidadCarrito={3} />
+    );
+
+    expect(buscarEnlace(vista.contenedor, "Carrito (3)")).toBeDefined();
   });
 });

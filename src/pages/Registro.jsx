@@ -1,3 +1,14 @@
+// ============ QUÉ ES ============
+// Formulario para crear una cuenta de cliente.
+// ============ SE COMUNICA CON ============
+// Recibe de: App.jsx
+// Llama a:   backend: POST /auth/registro (a través de api.js), components/CampoFormulario.jsx,
+//            data/zonas.js, services/api.js, utils/validaciones.js
+// ============ DÓNDE ESTÁ ============
+// esquema   -> reglas de todos los campos (RUN, correo, contraseña, etc.)
+// cambiar()  -> si cambia la región, se borra la comuna
+// enviar()   -> llama a registrar() y deja la sesión iniciada
+
 // [PÁGINA - registro] Crea una cuenta de cliente con los datos personales que pide el cliente.
 // Región y comuna son listas desplegables: al cambiar la región, la lista de comunas cambia.
 import { useState } from "react";
@@ -11,6 +22,7 @@ import {
   correoPermitido,
   runValido,
   validarFormulario,
+  fechaNoFutura,
 } from "../utils/validaciones";
 
 // [VALIDAR - esquema] Reglas de cada campo del registro
@@ -23,11 +35,12 @@ const esquemaRegistro = {
   region: [requerido("La región")],
   comuna: [requerido("La comuna")],
   direccion: [requerido("La dirección"), maximo(300, "La dirección")],
+  fechaNacimiento: [fechaNoFutura("La fecha de nacimiento")],
 };
 
 const valoresIniciales = {
   run: "", nombre: "", apellidos: "", email: "", password: "",
-  region: "", comuna: "", direccion: "",
+  region: "", comuna: "", direccion: "", fechaNacimiento: "",
 };
 
 // Opciones para la lista de regiones (el valor es el nombre, igual que se guarda en la base)
@@ -87,6 +100,7 @@ function Registro({ onLogin }) {
         region: valores.region,
         comuna: valores.comuna,
         direccion: valores.direccion.trim(),
+        fechaNacimiento: valores.fechaNacimiento || null,
       });
       onLogin(datos);
     } catch (error) {
@@ -134,7 +148,11 @@ function Registro({ onLogin }) {
                 opciones={opcionesComuna} marcador="Seleccione una comuna"
                 value={valores.comuna} onChange={cambiar} error={errorDe("comuna")} />
             </div>
-            <div className="col-12">
+                        <div className="col-12 col-md-6">
+              <CampoFormulario id="fechaNacimiento" etiqueta="Fecha de nacimiento (opcional)" name="fechaNacimiento"
+                type="date" value={valores.fechaNacimiento} onChange={cambiar} error={errorDe("fechaNacimiento")} />
+            </div>
+<div className="col-12">
               <CampoFormulario id="direccion" etiqueta="Dirección" name="direccion"
                 autoComplete="street-address" value={valores.direccion} onChange={cambiar}
                 error={errorDe("direccion")} />

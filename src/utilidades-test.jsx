@@ -1,3 +1,11 @@
+// ============ QUÉ ES ============
+// Ayuda para las pruebas: muestra un componente en la página y lo desmonta.
+// ============ SE COMUNICA CON ============
+// Recibe de: los archivos *.test.jsx
+// Llama a:   react-dom (createRoot)
+// ============ DÓNDE ESTÁ ============
+// montar() -> dibuja el componente y devuelve el contenedor
+
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -43,6 +51,19 @@ export async function escribir(input, valor) {
   await act(async function () {
     asignar.call(input, valor);
     input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+}
+
+// Elige una opción en una lista desplegable (select) controlada por React
+export async function elegir(select, valor) {
+  const asignar = Object.getOwnPropertyDescriptor(
+    window.HTMLSelectElement.prototype,
+    "value"
+  ).set;
+
+  await act(async function () {
+    asignar.call(select, valor);
+    select.dispatchEvent(new Event("change", { bubbles: true }));
   });
 }
 

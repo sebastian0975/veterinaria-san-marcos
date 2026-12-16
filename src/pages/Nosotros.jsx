@@ -1,3 +1,11 @@
+// ============ QUÉ ES ============
+// Página informativa de la veterinaria, con imágenes y un video.
+// ============ SE COMUNICA CON ============
+// Recibe de: App.jsx
+// Llama a:   nada (es solo contenido)
+// ============ DÓNDE ESTÁ ============
+// Nosotros() -> texto, imágenes de public/img y video de public/videos
+
 // [PÁGINA - nosotros] Información de la veterinaria, imágenes propias y un video embebido.
 function Nosotros() {
   return (

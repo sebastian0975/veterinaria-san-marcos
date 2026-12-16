@@ -1,3 +1,15 @@
+/* ============ QUÉ ES ============
+   Estilos propios de la tienda (se suman a Bootstrap).
+   ============ SE COMUNICA CON ============
+   Recibe de: main.jsx (import ./styles/app.css)
+   Llama a:   nada (Bootstrap pone la base)
+   ============ DÓNDE ESTÁ ============
+   :root            -> variables de color
+   .producto-imagen -> misma altura para las imágenes de producto
+   .tarjeta-producto -> efecto al pasar el mouse
+   .app-footer      -> pie de página
+*/
+
 /* [ESTILOS PROPIOS] Hoja de estilo externa del proyecto.
    Bootstrap da la base; aquí van los ajustes de Veterinaria San Marcos.
    Los colores se guardan en variables para cambiarlos en un solo lugar. */
@@ -32,4 +44,9 @@ body {
   background-color: var(--color-principal);
   color: #ffffff;
   margin-top: 3rem;
+}
+
+/* Los títulos del pie de página se ven en blanco */
+.app-footer h2 {
+  color: #ffffff;
 }

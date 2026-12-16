@@ -1,3 +1,21 @@
+// ============ QUÉ ES ============
+// Componente principal: guarda la sesión, el carrito y la página actual,
+// y decide qué página mostrar según el rol.
+// ============ SE COMUNICA CON ============
+// Recibe de: main.jsx
+// Llama a:   components/Footer.jsx, components/Navbar.jsx, pages/Blog.jsx, pages/BlogDetalle.jsx,
+//            pages/Contacto.jsx, pages/DetalleProducto.jsx, pages/Login.jsx, pages/Nosotros.jsx,
+//            pages/Ordenes.jsx, pages/Productos.jsx, pages/Registro.jsx, pages/Tienda.jsx,
+//            pages/Usuarios.jsx, services/api.js, services/carrito.js, services/permisos.js,
+//            services/rutas.js, services/sesion.js, services/tokens.js
+// ============ DÓNDE ESTÁ ============
+// useState(usuario)  -> lee la sesión guardada al recargar (y borra si el token venció)
+// useEffect renovar  -> pide un token nuevo al abrir (renovarToken)
+// cambiarCarrito()   -> guarda el carrito en localStorage
+// leerRuta / hashchange -> la página sale de la dirección (#pagina)
+// iniciarSesion() y salir() -> abrir y cerrar sesión
+// mostrarPagina()    -> restricción por rol (puedeVer) y elige la página
+
 // [APLICACIÓN] Componente principal.
 // Lee la página desde la dirección (#pagina), revisa el rol y muestra la página correspondiente.
 import { useState, useEffect } from "react";
@@ -18,6 +36,7 @@ import { obtenerSesion, guardarSesion, cerrarSesion } from "./services/sesion";
 import { renovarToken } from "./services/api";
 import { tokenVencido } from "./services/tokens";
 import { puedeVer, paginaInicial } from "./services/permisos";
+import { leerCarrito, guardarCarrito } from "./services/carrito";
 import { leerRuta, PAGINAS_PUBLICAS, PAGINAS_CONOCIDAS } from "./services/rutas";
 
 function App() {
@@ -31,6 +50,18 @@ function App() {
     }
     return guardada;
   });
+
+  // [CARRITO] El carrito vive aquí para que el menú, la tienda y el detalle usen el mismo
+  const [carrito, setCarrito] = useState(leerCarrito);
+
+  // [CARRITO - cambiar] Guarda el carrito nuevo en localStorage y lo muestra
+  function cambiarCarrito(nuevo) {
+    guardarCarrito(nuevo);
+    setCarrito(nuevo);
+  }
+
+  // [CARRITO - cantidad] Suma las unidades de todos los productos (se muestra en el menú)
+  const cantidadCarrito = carrito.reduce((suma, item) => suma + item.cantidad, 0);
 
   // [RUTA - leer] La página actual sale de la dirección (#...)
   const [ruta, setRuta] = useState(leerRuta);
@@ -111,7 +142,7 @@ function App() {
 
     switch (pagina) {
       case "producto":
-        return <DetalleProducto id={id} />;
+        return <DetalleProducto key={id} id={id} carrito={carrito} cambiarCarrito={cambiarCarrito} />;
       case "blog":
         return id ? <BlogDetalle id={id} /> : <Blog />;
       case "nosotros":
@@ -125,7 +156,14 @@ function App() {
       case "usuarios":
         return <Usuarios />;
       default:
-        return <Tienda usuario={usuario} cambiarPagina={cambiarPagina} />;
+        return (
+          <Tienda
+            usuario={usuario}
+            cambiarPagina={cambiarPagina}
+            carrito={carrito}
+            cambiarCarrito={cambiarCarrito}
+          />
+        );
     }
   }
 
@@ -133,7 +171,12 @@ function App() {
   return (
     <>
       <header>
-        <Navbar usuario={usuario} paginaActual={ruta.pagina} cerrarSesion={salir} />
+        <Navbar
+          usuario={usuario}
+          paginaActual={ruta.pagina}
+          cerrarSesion={salir}
+          cantidadCarrito={cantidadCarrito}
+        />
       </header>
       <main className="container py-4">{mostrarPagina()}</main>
       <Footer />

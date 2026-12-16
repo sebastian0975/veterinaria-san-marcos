@@ -1,3 +1,13 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (Jasmine + Karma) de pages/Ordenes.jsx.
+// ============ SE COMUNICA CON ============
+// Recibe de: Karma (se ejecuta con npm test)
+// Llama a:   utilidades-test.jsx, pages/Ordenes.jsx
+// ============ DÓNDE ESTÁ ============
+// it: muestra las órdenes que llegan del backend
+// it: el vendedor no ve los botones de editar ni eliminar
+// it: el administrador sí ve los botones de editar y eliminar
+
 import { montar, buscarBoton, esperar, respuestaFalsa } from "../utilidades-test.jsx";
 import Ordenes from "./Ordenes.jsx";
 
@@ -30,5 +40,15 @@ describe("Ordenes", function () {
 
     expect(buscarBoton(vista.contenedor, "Detalle")).toBeDefined();
     expect(buscarBoton(vista.contenedor, "Eliminar")).toBeUndefined();
+  });
+
+  it("el administrador sí ve los botones de editar y eliminar", async function () {
+    spyOn(window, "fetch").and.returnValue(respuestaFalsa(ordenes));
+
+    vista = await montar(<Ordenes usuario={{ nombre: "Admin", rol: "ADMIN" }} />);
+    await esperar();
+
+    expect(buscarBoton(vista.contenedor, "Editar")).toBeDefined();
+    expect(buscarBoton(vista.contenedor, "Eliminar")).toBeDefined();
   });
 });

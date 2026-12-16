@@ -1,3 +1,11 @@
+// ============ QUÉ ES ============
+// Guarda, lee y borra la sesión del usuario (así sobrevive al recargar).
+// ============ SE COMUNICA CON ============
+// Recibe de: App.jsx, services/api.js
+// Llama a:   sessionStorage del navegador
+// ============ DÓNDE ESTÁ ============
+// guardarSesion() / obtenerSesion() / cerrarSesion()
+
 // La sesión se guarda en sessionStorage para que no se pierda al recargar la página
 const CLAVE = "sesionVeterinaria";
 

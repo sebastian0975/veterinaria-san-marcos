@@ -1,3 +1,13 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (Jasmine + Karma) de pages/Login.jsx.
+// ============ SE COMUNICA CON ============
+// Recibe de: Karma (se ejecuta con npm test)
+// Llama a:   utilidades-test.jsx, pages/Login.jsx
+// ============ DÓNDE ESTÁ ============
+// it: muestra el error de cada campo vacío y no llama al backend
+// it: rechaza un correo de dominio no permitido mientras se escribe
+// it: llama al backend con datos válidos y entrega los datos del usuario
+
 import {
   montar,
   buscarBoton,

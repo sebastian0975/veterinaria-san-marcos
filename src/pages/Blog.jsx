@@ -1,3 +1,11 @@
+// ============ QUÉ ES ============
+// Página con la lista de artículos del blog.
+// ============ SE COMUNICA CON ============
+// Recibe de: App.jsx
+// Llama a:   data/blogs.js
+// ============ DÓNDE ESTÁ ============
+// blogs.map -> una tarjeta por artículo con enlace #blog/id
+
 // [PÁGINA - blog] Lista de artículos. Cada artículo enlaza a su detalle: #blog/{id}
 import { blogs } from "../data/blogs";
 
@@ -10,7 +18,7 @@ function Blog() {
           <article className="col" key={blog.id}>
             <div className="card h-100">
               <img
-                src="/producto-sin-imagen.svg"
+                src={blog.imagen}
                 alt={"Imagen de " + blog.titulo}
                 className="card-img-top producto-imagen"
               />

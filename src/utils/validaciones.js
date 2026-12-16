@@ -1,3 +1,16 @@
+// ============ QUÉ ES ============
+// Reglas de validación reutilizables para todos los formularios.
+// ============ SE COMUNICA CON ============
+// Recibe de: pages/Contacto.jsx, pages/Login.jsx, pages/Productos.jsx, pages/Registro.jsx,
+//            pages/Usuarios.jsx
+// Llama a:   nadie (no usa otros archivos)
+// ============ DÓNDE ESTÁ ============
+// requerido, maximo, rangoLargo -> reglas de texto
+// numeroNoNegativo, enteroNoNegativo -> reglas de números
+// correoPermitido -> correo con dominio permitido
+// runValido + calcularDigitoVerificador -> RUN chileno
+// validarCampo() y validarFormulario() -> aplican las reglas
+
 // [VALIDAR] Reglas de formulario reutilizables.
 //
 // Cómo se usa:
@@ -119,6 +132,24 @@ function calcularDigitoVerificador(cuerpo) {
   if (resto === 11) return "0";
   if (resto === 10) return "K";
   return String(resto);
+}
+
+// [VALIDAR - regla] Una fecha no puede ser futura. Si está vacía, no se revisa (es opcional).
+export function fechaNoFutura(nombreCampo) {
+  return function (valor) {
+    if (String(valor ?? "").trim() === "") {
+      return "";
+    }
+    const hoy = new Date();
+    const hoyTexto =
+      hoy.getFullYear() + "-" +
+      String(hoy.getMonth() + 1).padStart(2, "0") + "-" +
+      String(hoy.getDate()).padStart(2, "0");
+    if (String(valor) > hoyTexto) {
+      return nombreCampo + " no puede ser una fecha futura.";
+    }
+    return "";
+  };
 }
 
 // [VALIDAR - un campo] Aplica las reglas en orden y devuelve el primer error (o "")

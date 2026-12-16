@@ -1,3 +1,17 @@
+// ============ QUÉ ES ============
+// Todas las llamadas al backend (fetch). Aquí está el CRUD de cada recurso.
+// ============ SE COMUNICA CON ============
+// Recibe de: App.jsx, pages/DetalleProducto.jsx, pages/Login.jsx, pages/Ordenes.jsx,
+//            pages/Productos.jsx, pages/Registro.jsx, pages/Tienda.jsx, pages/Usuarios.jsx
+// Llama a:   backend: http://localhost:8080/api/v1, services/sesion.js
+// ============ DÓNDE ESTÁ ============
+// pedir()        -> función base: arma la petición y agrega el token Bearer
+// login / registrar / renovarToken -> sesión
+// getProductos, getProducto, crearProducto, actualizarProducto, eliminarProducto
+// getCategorias
+// getOrdenes, getOrden, crearOrden, actualizarOrden, eliminarOrden
+// getUsuarios, crearUsuario, actualizarUsuario, eliminarUsuario
+
 // [SERVICIO - API] Todas las llamadas al backend pasan por este archivo.
 // Cada función corresponde a una acción CRUD (crear, leer, actualizar, eliminar).
 import { obtenerSesion } from "./sesion.js";
@@ -87,6 +101,13 @@ export function actualizarProducto(id, producto) {
 // [ELIMINAR] Borra un producto (solo administrador)
 export function eliminarProducto(id) {
   return pedir("/productos/" + id, "DELETE");
+}
+
+// ---------- CATEGORÍAS ----------
+
+// [LEER - lista] Trae todas las categorías de productos
+export function getCategorias() {
+  return pedir("/categorias");
 }
 
 // ---------- ÓRDENES ----------

@@ -1,3 +1,12 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (Jasmine + Karma) de pages/BlogDetalle.jsx.
+// ============ SE COMUNICA CON ============
+// Recibe de: Karma (se ejecuta con npm test)
+// Llama a:   utilidades-test.jsx, pages/BlogDetalle.jsx, data/blogs.js
+// ============ DÓNDE ESTÁ ============
+// it: muestra el título del artículo pedido
+// it: si el artículo no existe, muestra un aviso
+
 import { montar } from "../utilidades-test.jsx";
 import BlogDetalle from "./BlogDetalle.jsx";
 import { blogs } from "../data/blogs.js";

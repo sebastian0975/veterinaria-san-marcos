@@ -1,3 +1,15 @@
+// ============ QUÉ ES ============
+// Lista de órdenes con su detalle; el administrador también edita y elimina.
+// ============ SE COMUNICA CON ============
+// Recibe de: App.jsx
+// Llama a:   backend: /ordenes (a través de api.js), components/CampoFormulario.jsx, services/api.js
+// ============ DÓNDE ESTÁ ============
+// cargarOrdenes()  -> lee la lista
+// verDetalle()     -> lee una orden con sus productos
+// iniciarEdicion() / cambiarCantidad() -> preparan el formulario de cantidades
+// guardarEdicion() -> valida y actualiza la orden
+// borrar()         -> elimina la orden (el stock vuelve)
+
 // [PÁGINA - órdenes] Lista de órdenes y su detalle.
 // Vendedor y administrador: ven la lista y el detalle.
 // Administrador: además puede editar las cantidades de una orden y eliminarla.

@@ -1,3 +1,11 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (Jasmine + Karma) de services/permisos.js.
+// ============ SE COMUNICA CON ============
+// Recibe de: Karma (se ejecuta con npm test)
+// Llama a:   services/permisos.js
+// ============ DÓNDE ESTÁ ============
+// it: cada rol solo puede ver las páginas que le corresponden
+
 import { puedeVer, paginaInicial } from "./permisos.js";
 
 describe("permisos", function () {

@@ -1,3 +1,13 @@
+// ============ QUÉ ES ============
+// Datos de regiones y comunas de Chile (plantilla del curso).
+// ============ SE COMUNICA CON ============
+// Recibe de: pages/Registro.jsx, pages/Usuarios.jsx
+// Llama a:   nadie (no usa otros archivos)
+// ============ DÓNDE ESTÁ ============
+// regiones        -> lista de regiones
+// comunas         -> lista de comunas (cada una apunta a su región)
+// comunasDeRegion() -> devuelve las comunas de una región
+
 // [DATOS - zonas] Regiones y comunas de Chile. Vienen de la plantilla del curso (Anexo 2).
 // Se usan en el formulario de registro y en la edición de usuarios.
 export const regiones = [

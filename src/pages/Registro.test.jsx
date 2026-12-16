@@ -1,4 +1,14 @@
-import { montar, buscarBoton, hacerClick, escribir, esperar, respuestaFalsa } from "../utilidades-test.jsx";
+// ============ QUÉ ES ============
+// Pruebas unitarias (Jasmine + Karma) de pages/Registro.jsx.
+// ============ SE COMUNICA CON ============
+// Recibe de: Karma (se ejecuta con npm test)
+// Llama a:   utilidades-test.jsx, pages/Registro.jsx
+// ============ DÓNDE ESTÁ ============
+// it: muestra errores en todos los campos y no envía el formulario vacío
+// it: la lista de comunas cambia según la región elegida
+// it: rechaza un RUN con dígito verificador incorrecto
+
+import { montar, buscarBoton, hacerClick, escribir, esperar } from "../utilidades-test.jsx";
 import Registro from "./Registro.jsx";
 
 // [PRUEBAS - REGISTRO] Validación y comuna dependiente de la región

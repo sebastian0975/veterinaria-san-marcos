@@ -1,3 +1,12 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (Jasmine + Karma) de pages/Usuarios.jsx.
+// ============ SE COMUNICA CON ============
+// Recibe de: Karma (se ejecuta con npm test)
+// Llama a:   utilidades-test.jsx, pages/Usuarios.jsx
+// ============ DÓNDE ESTÁ ============
+// it: al crear un usuario vacío muestra los errores y no llama al backend
+// it: muestra la lista de usuarios con su RUN
+
 import { montar, buscarBoton, hacerClick, esperar, respuestaFalsa } from "../utilidades-test.jsx";
 import Usuarios from "./Usuarios.jsx";
 

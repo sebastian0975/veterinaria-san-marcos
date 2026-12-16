@@ -1,3 +1,13 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (Jasmine + Karma) de services/carrito.js.
+// ============ SE COMUNICA CON ============
+// Recibe de: Karma (se ejecuta con npm test)
+// Llama a:   services/carrito.js
+// ============ DÓNDE ESTÁ ============
+// it: agrega un producto nuevo con cantidad 1
+// it: no supera el stock disponible
+// it: calcula el total y permite quitar productos
+
 import {
   agregarProducto,
   quitarProducto,

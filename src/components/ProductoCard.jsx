@@ -1,3 +1,12 @@
+// ============ QUÉ ES ============
+// Tarjeta que muestra UN producto en la tienda.
+// ============ SE COMUNICA CON ============
+// Recibe de: pages/Tienda.jsx
+// Llama a:   nada (el botón avisa a Tienda.jsx con onAgregar)
+// ============ DÓNDE ESTÁ ============
+// sinStock -> desactiva el botón cuando el stock es 0
+// enlace #producto/id -> abre el detalle del producto
+
 // [VISTA - tarjeta de producto] Muestra UN producto dentro de la tienda.
 // Props:
 //   producto   -> objeto con id, nombre, descripcion, precio, stock e imagen

@@ -1,3 +1,17 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (Jasmine + Karma) de utils/validaciones.js.
+// ============ SE COMUNICA CON ============
+// Recibe de: Karma (se ejecuta con npm test)
+// Llama a:   utils/validaciones.js
+// ============ DÓNDE ESTÁ ============
+// it: requerido rechaza textos vacíos o solo con espacios
+// it: maximo y rangoLargo controlan el largo del texto
+// it: numeroNoNegativo y enteroNoNegativo rechazan negativos y decimales cuando corresponde
+// it: correoPermitido acepta solo los dominios del curso
+// it: runValido acepta solo RUN con dígito verificador correcto
+// it: validarCampo devuelve el primer error de la lista
+// it: validarFormulario devuelve solo los campos con error
+
 import {
   requerido,
   maximo,

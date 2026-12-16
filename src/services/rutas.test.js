@@ -1,3 +1,13 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (Jasmine + Karma) de services/rutas.js.
+// ============ SE COMUNICA CON ============
+// Recibe de: Karma (se ejecuta con npm test)
+// Llama a:   services/rutas.js
+// ============ DÓNDE ESTÁ ============
+// it: sin dirección abre la tienda
+// it: separa la página del id
+// it: reconoce una página sin id
+
 import { leerRuta } from "./rutas.js";
 
 // [PRUEBAS - RUTAS] Revisa que la dirección se convierta en página e id

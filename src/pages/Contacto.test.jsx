@@ -1,3 +1,12 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (Jasmine + Karma) de pages/Contacto.jsx.
+// ============ SE COMUNICA CON ============
+// Recibe de: Karma (se ejecuta con npm test)
+// Llama a:   utilidades-test.jsx, pages/Contacto.jsx
+// ============ DÓNDE ESTÁ ============
+// it: muestra errores si el formulario está vacío
+// it: confirma el envío cuando todos los campos son válidos
+
 import {
   montar,
   buscarBoton,

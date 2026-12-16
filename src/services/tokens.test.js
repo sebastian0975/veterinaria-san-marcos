@@ -1,3 +1,13 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (Jasmine + Karma) de services/tokens.js.
+// ============ SE COMUNICA CON ============
+// Recibe de: Karma (se ejecuta con npm test)
+// Llama a:   services/tokens.js
+// ============ DÓNDE ESTÁ ============
+// it: un token con fecha futura no está vencido
+// it: un token con fecha pasada está vencido
+// it: un token sin fecha o dañado se considera vencido
+
 import { tokenVencido } from "./tokens.js";
 
 // [PRUEBAS - TOKEN] Revisa que la fecha de vencimiento del token se entienda bien

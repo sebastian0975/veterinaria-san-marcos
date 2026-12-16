@@ -1,3 +1,11 @@
+// ============ QUÉ ES ============
+// Configuración de Babel: traduce JSX y JavaScript moderno para las pruebas.
+// ============ SE COMUNICA CON ============
+// Recibe de: karma.conf.cjs (babel-loader)
+// Llama a:   preset-env y preset-react
+// ============ DÓNDE ESTÁ ============
+// env.test -> agrega el plugin istanbul para medir la cobertura
+
 module.exports = {
   presets: [
     [

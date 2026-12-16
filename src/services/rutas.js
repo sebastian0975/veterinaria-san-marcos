@@ -1,3 +1,12 @@
+// ============ QUÉ ES ============
+// Navegación sin librerías: la página se guarda en la dirección (#pagina).
+// ============ SE COMUNICA CON ============
+// Recibe de: App.jsx
+// Llama a:   window.location.hash
+// ============ DÓNDE ESTÁ ============
+// PAGINAS_PUBLICAS / PAGINAS_PRIVADAS / PAGINAS_CONOCIDAS -> listas de páginas
+// leerRuta() -> separa la dirección en página e id
+
 // [RUTAS] Navegación sin librerías externas: la página se guarda en la dirección (hash).
 // Ejemplos:  #tienda   #producto/3   #blog/1   #contacto   #productos
 

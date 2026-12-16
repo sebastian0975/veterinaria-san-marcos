@@ -1,3 +1,15 @@
+// ============ QUÉ ES ============
+// Formulario de contacto con validación en tiempo real.
+// ============ SE COMUNICA CON ============
+// Recibe de: App.jsx
+// Llama a:   nada del backend (el mensaje solo se confirma en pantalla),
+//            components/CampoFormulario.jsx, utils/validaciones.js
+// ============ DÓNDE ESTÁ ============
+// esquema   -> reglas de cada campo
+// errorDe()  -> mensaje de error de un campo
+// cambiar()  -> guarda lo que escribe la persona
+// enviar()   -> si no hay errores, confirma el envío
+
 // [PÁGINA - contacto] Formulario para enviar un mensaje. Valida los campos antes de mostrar el envío.
 // Nota: por ahora el mensaje no se guarda en el backend; solo se confirma en pantalla.
 import { useState } from "react";

@@ -1,3 +1,13 @@
+// ============ QUÉ ES ============
+// Un campo de formulario reutilizable: etiqueta + control + ayuda + mensaje de error.
+// ============ SE COMUNICA CON ============
+// Recibe de: pages/Contacto.jsx, pages/Login.jsx, pages/Ordenes.jsx, pages/Productos.jsx,
+//            pages/Registro.jsx, pages/Usuarios.jsx
+// Llama a:   nada (solo dibuja)
+// ============ DÓNDE ESTÁ ============
+// CampoFormulario() -> según las props dibuja select, textarea o input
+// aria-invalid / aria-describedby -> accesibilidad (une el campo con su error)
+
 // [FORMULARIO - componente] Un campo completo: etiqueta + control + ayuda + mensaje de error.
 // Se usa en TODOS los formularios para que se vean y se comporten igual.
 //

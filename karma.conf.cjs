@@ -1,3 +1,13 @@
+// ============ QUÉ ES ============
+// Configuración de las pruebas: Karma + Jasmine, con cobertura de código.
+// ============ SE COMUNICA CON ============
+// Recibe de: npm test
+// Llama a:   webpack + babel (carga los *.test.js*) y Chrome
+// ============ DÓNDE ESTÁ ============
+// files          -> test-setup.js y todos los *.test.js*
+// browsers       -> Chrome
+// coverageReporter -> informe de cobertura
+
 module.exports = function (config) {
   config.set({
     frameworks: ["jasmine"],

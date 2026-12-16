@@ -1,3 +1,14 @@
+// ============ QUÉ ES ============
+// Funciones del carrito de compras. Se guarda en localStorage.
+// ============ SE COMUNICA CON ============
+// Recibe de: App.jsx, pages/DetalleProducto.jsx, pages/Tienda.jsx
+// Llama a:   localStorage del navegador
+// ============ DÓNDE ESTÁ ============
+// leerCarrito() / guardarCarrito() -> leer y guardar en localStorage
+// agregarProducto() -> suma una unidad (respeta el stock)
+// quitarProducto()  -> saca un producto
+// calcularTotal()   -> precio x cantidad de cada producto
+
 // [CARRITO] Funciones del carrito de compras.
 // El carrito se guarda en localStorage para que no se pierda al recargar la página.
 // Estas funciones NO cambian el carrito original: devuelven uno nuevo (más fácil de probar).

@@ -1,3 +1,14 @@
+// ============ QUÉ ES ============
+// Formulario para iniciar sesión.
+// ============ SE COMUNICA CON ============
+// Recibe de: App.jsx
+// Llama a:   backend: POST /auth/login (a través de api.js), components/CampoFormulario.jsx,
+//            services/api.js, utils/validaciones.js
+// ============ DÓNDE ESTÁ ============
+// esquema   -> reglas de correo y contraseña
+// errorDe() y cambiar() -> validación en tiempo real
+// enviar()   -> llama a login() y, si sale bien, avisa a App.jsx con onLogin
+
 // [PÁGINA - ingreso] Formulario para iniciar sesión.
 // Las validaciones se hacen en el navegador (en tiempo real) y el backend vuelve a revisar.
 // Para crear cuenta, el enlace lleva a la página de registro (#registro).

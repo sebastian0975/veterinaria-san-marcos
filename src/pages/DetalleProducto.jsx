@@ -1,17 +1,25 @@
+// ============ QUÉ ES ============
+// Página con un producto completo y botón para agregarlo al carrito.
+// ============ SE COMUNICA CON ============
+// Recibe de: App.jsx
+// Llama a:   services/api.js, services/carrito.js
+// ============ DÓNDE ESTÁ ============
+// useEffect -> getProducto(id) trae el producto desde el backend
+// agregar()  -> agregarProducto respeta el stock y actualiza el carrito
+
 // [PÁGINA - detalle de producto] Muestra un producto completo y permite agregarlo al carrito.
 // Se abre desde el enlace del nombre en la tienda: #producto/{id}
 import { useState, useEffect } from "react";
 import { getProducto } from "../services/api";
-import { leerCarrito, guardarCarrito, agregarProducto } from "../services/carrito";
+import { agregarProducto } from "../services/carrito";
 
-function DetalleProducto({ id }) {
+function DetalleProducto({ id, carrito, cambiarCarrito }) {
   const [producto, setProducto] = useState(null);
   const [mensaje, setMensaje] = useState("");
 
-  // [LEER - uno] Trae el producto según el id de la dirección
+  // [LEER - uno] Trae el producto según el id de la dirección.
+  // Si el id cambia, App crea el componente de nuevo (key), así empieza sin datos.
   useEffect(() => {
-    setProducto(null);
-    setMensaje("");
     getProducto(id)
       .then(setProducto)
       .catch((error) => setMensaje(error.message));
@@ -19,12 +27,12 @@ function DetalleProducto({ id }) {
 
   // [CARRITO - agregar] Igual que en la tienda: respeta el stock y guarda en localStorage
   function agregar() {
-    const resultado = agregarProducto(leerCarrito(), producto);
+    const resultado = agregarProducto(carrito, producto);
     if (resultado.error) {
       setMensaje(resultado.error);
       return;
     }
-    guardarCarrito(resultado.carrito);
+    cambiarCarrito(resultado.carrito);
     setMensaje("Producto agregado al carrito.");
   }
 

@@ -1,3 +1,14 @@
+// ============ QUÉ ES ============
+// Menú de navegación. Las opciones cambian según la sesión y el rol.
+// ============ SE COMUNICA CON ============
+// Recibe de: App.jsx
+// Llama a:   services/permisos.js
+// ============ DÓNDE ESTÁ ============
+// paginasPublicas  -> enlaces que ve cualquiera
+// paginasPrivadas  -> enlaces según el rol (paginasPermitidas)
+// Carrito (n)      -> cantidad de productos que llega de App.jsx
+// botón Salir / Ingresar -> cierra sesión o va al login
+
 // [VISTA - menú] Barra de navegación. Cada opción es un enlace (#pagina).
 // Las opciones que se ven dependen de si hay sesión y del rol del usuario.
 import { paginasPermitidas } from "../services/permisos";
@@ -16,7 +27,7 @@ const nombres = {
 // [ROL] Páginas que ve cualquier visitante
 const paginasPublicas = ["tienda", "nosotros", "blog", "contacto"];
 
-function Navbar({ usuario, paginaActual, cerrarSesion }) {
+function Navbar({ usuario, paginaActual, cerrarSesion, cantidadCarrito = 0 }) {
   const rol = usuario ? usuario.rol : null;
 
   // [ROL] Páginas privadas según el rol. "tienda" ya está en las públicas.
@@ -53,6 +64,11 @@ function Navbar({ usuario, paginaActual, cerrarSesion }) {
               </li>
             ))}
           </ul>
+
+          {/* [CARRITO] Enlace al carrito con la cantidad de productos */}
+          <a className="btn btn-light btn-sm me-2" href="#tienda">
+            Carrito ({cantidadCarrito})
+          </a>
 
           {usuario ? (
             <div className="d-flex align-items-center gap-2 text-white">

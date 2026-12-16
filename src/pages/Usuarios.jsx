@@ -1,3 +1,17 @@
+// ============ QUÉ ES ============
+// Administración de usuarios (solo administrador): listar, crear, editar y eliminar.
+// ============ SE COMUNICA CON ============
+// Recibe de: App.jsx
+// Llama a:   backend: /usuarios (a través de api.js), components/CampoFormulario.jsx, data/zonas.js,
+//            services/api.js, utils/validaciones.js
+// ============ DÓNDE ESTÁ ============
+// cargarUsuarios() -> lee la lista
+// abrirNuevo()     -> formulario vacío para crear
+// editar()         -> copia el usuario al formulario
+// cambiarCampo()   -> si cambia la región, se borra la comuna
+// guardar()        -> crea o actualiza
+// borrar()         -> elimina (si tiene órdenes, el backend responde 409)
+
 // [PÁGINA - usuarios] Administración de usuarios (solo administrador).
 // Permite: listar, crear (botón Nuevo usuario), editar y eliminar.
 // El RUN y la contraseña no se cambian al editar.
@@ -16,6 +30,7 @@ import {
   rangoLargo,
   correoPermitido,
   runValido,
+  fechaNoFutura,
   validarFormulario,
 } from "../utils/validaciones";
 
@@ -27,6 +42,7 @@ const esquemaEditar = {
   region: [requerido("La región")],
   comuna: [requerido("La comuna")],
   direccion: [requerido("La dirección"), maximo(300, "La dirección")],
+  fechaNacimiento: [fechaNoFutura("La fecha de nacimiento")],
 };
 
 // [VALIDAR - esquema al crear] Lo mismo, más RUN, contraseña y tipo de usuario
@@ -39,7 +55,7 @@ const esquemaCrear = {
 
 const valoresVacios = {
   run: "", nombre: "", apellidos: "", email: "", password: "",
-  region: "", comuna: "", direccion: "", rol: "",
+  region: "", comuna: "", direccion: "", rol: "", fechaNacimiento: "",
 };
 
 // Opciones de las listas desplegables
@@ -105,6 +121,7 @@ function Usuarios() {
       region: usuario.region,
       comuna: usuario.comuna,
       direccion: usuario.direccion,
+      fechaNacimiento: usuario.fechaNacimiento || "",
     });
     setTocados({});
     setMensaje("");
@@ -154,6 +171,7 @@ function Usuarios() {
           region: valores.region,
           comuna: valores.comuna,
           direccion: valores.direccion.trim(),
+          fechaNacimiento: valores.fechaNacimiento || null,
         });
         setMensaje("Usuario actualizado.");
       } else {
@@ -166,6 +184,7 @@ function Usuarios() {
           region: valores.region,
           comuna: valores.comuna,
           direccion: valores.direccion.trim(),
+          fechaNacimiento: valores.fechaNacimiento || null,
           rol: valores.rol,
         });
         setMensaje("Usuario creado.");
@@ -253,7 +272,11 @@ function Usuarios() {
                   opciones={opcionesComuna} marcador="Seleccione una comuna"
                   value={valores.comuna} onChange={cambiarCampo} error={errorDe("comuna")} />
               </div>
-              <div className="col-12">
+                            <div className="col-12 col-md-6">
+                <CampoFormulario id="fechaNacimiento" etiqueta="Fecha de nacimiento (opcional)" name="fechaNacimiento"
+                  type="date" value={valores.fechaNacimiento} onChange={cambiarCampo} error={errorDe("fechaNacimiento")} />
+              </div>
+<div className="col-12">
                 <CampoFormulario id="direccion" etiqueta="Dirección" name="direccion"
                   value={valores.direccion} onChange={cambiarCampo} error={errorDe("direccion")} />
               </div>

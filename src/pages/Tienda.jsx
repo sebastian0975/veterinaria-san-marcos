@@ -1,19 +1,28 @@
+// ============ QUÉ ES ============
+// Página principal: lista de productos y carrito de compras.
+// ============ SE COMUNICA CON ============
+// Recibe de: App.jsx
+// Llama a:   backend: GET /productos y POST /ordenes (a través de api.js),
+//            components/ProductoCard.jsx, services/api.js, services/carrito.js
+// ============ DÓNDE ESTÁ ============
+// useEffect -> getProductos() carga los productos
+// agregar()  -> suma un producto al carrito (respeta el stock)
+// quitar()   -> saca un producto del carrito
+// comprar()  -> crearOrden() envía el carrito al backend
+
 // [PÁGINA - tienda] Muestra los productos y el carrito de compras.
 // La lógica del carrito está en services/carrito.js; aquí solo se dibuja y se llama a esas funciones.
 import { useState, useEffect } from "react";
 import ProductoCard from "../components/ProductoCard";
 import { getProductos, crearOrden } from "../services/api";
 import {
-  leerCarrito,
-  guardarCarrito,
   agregarProducto,
   quitarProducto,
   calcularTotal,
 } from "../services/carrito";
 
-function Tienda({ usuario, cambiarPagina }) {
+function Tienda({ usuario, cambiarPagina, carrito, cambiarCarrito }) {
   const [productos, setProductos] = useState([]);
-  const [carrito, setCarrito] = useState(leerCarrito);
   const [mensaje, setMensaje] = useState("");
 
   // [LEER - lista] Al abrir la tienda se cargan los productos desde el backend
@@ -22,12 +31,6 @@ function Tienda({ usuario, cambiarPagina }) {
       .then(setProductos)
       .catch((error) => setMensaje(error.message));
   }, []);
-
-  // [CARRITO - cambiar] Guarda el carrito nuevo en localStorage y lo muestra
-  function cambiarCarrito(nuevo) {
-    guardarCarrito(nuevo);
-    setCarrito(nuevo);
-  }
 
   // [CARRITO - agregar] Suma una unidad, respetando el stock
   function agregar(producto) {
